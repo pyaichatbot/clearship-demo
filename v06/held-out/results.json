@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "candidate": "SET-BY-HELD-OUT-JOB",
+  "dataset": "onboarding-held-out-v6",
+  "evaluator": "held-out-job",
+  "cases": [
+    {
+      "id": "held-1",
+      "trials": [
+        true
+      ]
+    },
+    {
+      "id": "held-2",
+      "trials": [
+        true
+      ]
+    },
+    {
+      "id": "held-3",
+      "trials": [
+        true
+      ]
+    },
+    {
+      "id": "held-4",
+      "trials": [
+        true
+      ]
+    }
+  ]
+}

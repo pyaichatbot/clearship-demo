@@ -1,0 +1,139 @@
+{
+  "approved_policy_sha256": "64b9ce86a5523a142c32518f2e7c48ac0c30f3f684022342c71e399b5fa777ac",
+  "candidate": "ac54416c50b2fa55760ddf38aac90a18d16b6886",
+  "case_ids": [
+    "address-mismatch",
+    "duplicate-application",
+    "missing-identity-document",
+    "sanctions-hit",
+    "valid-limited-company",
+    "valid-sole-trader"
+  ],
+  "case_manifest_sha256": "50678d3d167e13b1a212a874af6c98dbdaf379652e441ed58459294b693a8149",
+  "dataset": "onboarding-v6",
+  "decision": "pass",
+  "evaluator": "shadow-replay-v1",
+  "evidence_schema_version": 2,
+  "evidence_sha256": "d95b6f98ce88fe487644aae14b1687d11ff7c7e786a2d9441270709c33147e5c",
+  "failed_case_ids": [],
+  "flaky_case_ids": [],
+  "held_out": {
+    "dataset": "onboarding-held-out-v6",
+    "evaluator": "held-out-job",
+    "gap_percent": 0.0,
+    "gap_warning": false,
+    "max_gap_percent": 20,
+    "passed_cases": 4,
+    "total_cases": 4
+  },
+  "held_out_evidence_sha256": "105468652b172fff354ca89b4f093037515b0fda2bc30dd8bc59d0499923a004",
+  "human_baseline_evidence_sha256": "86677b396e74de1bef5a3fda8086fc445a5c44f168d501e70da5ed7784d49ff7",
+  "metadata": {},
+  "passed_cases": 6,
+  "policy_sha256": "64b9ce86a5523a142c32518f2e7c48ac0c30f3f684022342c71e399b5fa777ac",
+  "rules": [
+    {
+      "actual": 6,
+      "id": "minimum_cases",
+      "passed": true,
+      "required": 6
+    },
+    {
+      "case_ids": [],
+      "id": "minimum_trials",
+      "passed": true,
+      "required": 2
+    },
+    {
+      "actual": 100.0,
+      "id": "weighted_pass_percent",
+      "passed": true,
+      "required": 80
+    },
+    {
+      "actual": 100.0,
+      "case_ids": [],
+      "id": "severity:critical",
+      "passed": true,
+      "required": 100
+    },
+    {
+      "case_ids": [],
+      "id": "critical_coverage",
+      "passed": true
+    },
+    {
+      "case_ids": [],
+      "id": "critical_failures",
+      "passed": true
+    },
+    {
+      "case_ids": [],
+      "id": "critical_flaky",
+      "passed": true
+    },
+    {
+      "actual_sha256": "50678d3d167e13b1a212a874af6c98dbdaf379652e441ed58459294b693a8149",
+      "expected_sha256": "50678d3d167e13b1a212a874af6c98dbdaf379652e441ed58459294b693a8149",
+      "id": "locked_case_manifest",
+      "missing_case_ids": [],
+      "passed": true,
+      "unexpected_case_ids": []
+    },
+    {
+      "actual": "shadow",
+      "id": "required_stage",
+      "passed": true,
+      "required": "shadow"
+    },
+    {
+      "actual": 66.6667,
+      "id": "production_share_percent",
+      "passed": true,
+      "required": 50
+    },
+    {
+      "actual": 0.025,
+      "id": "budget:cost_per_case_usd",
+      "passed": true,
+      "required": 0.05
+    },
+    {
+      "actual": 2700.0,
+      "id": "budget:p95_latency_ms",
+      "passed": true,
+      "required": 4000
+    },
+    {
+      "actual": 100.0,
+      "case_ids": [],
+      "id": "human_baseline",
+      "passed": true,
+      "required": 83.3333
+    },
+    {
+      "actual": 4,
+      "id": "held_out_minimum_cases",
+      "passed": true,
+      "required": 4
+    },
+    {
+      "actual": 100.0,
+      "id": "held_out_pass_percent",
+      "passed": true,
+      "required": 75
+    },
+    {
+      "case_ids": [],
+      "id": "held_out_disjoint",
+      "passed": true
+    },
+    {
+      "case_ids": [],
+      "id": "policy_change",
+      "passed": true
+    }
+  ],
+  "schema_version": 2,
+  "total_cases": 6
+}

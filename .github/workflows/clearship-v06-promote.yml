@@ -1,0 +1,38 @@
+# Clearship v0.6 live test: promote the released agent by digest.
+name: Clearship v0.6 Promote
+on:
+  workflow_dispatch:
+    inputs:
+      artifact-digest:
+        description: sha256:<hex> of the agent bundle to deploy
+        required: true
+      model-id:
+        description: Model ID the deployment will call
+        required: true
+        default: claude-demo-model
+permissions:
+  contents: read
+jobs:
+  promote:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Promote only from the protected default branch.
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11.18'
+      - uses: pyaichatbot/clearship/promote@ca4db80f394cee528dcd6b89ff4e7e29d3f687d6 # v0.6.0
+        with:
+          manifest: v06/release/release-manifest.json
+          artifact-digest: ${{ inputs.artifact-digest }}
+          model-id: ${{ inputs.model-id }}
+      - name: Deploy the verified digest (demo)
+        env:
+          DIGEST: ${{ inputs.artifact-digest }}
+        run: echo "Deployed agent bundle $DIGEST to production (demo)." | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "candidate": "current-process",
+  "dataset": "onboarding-v6",
+  "evaluator": "ops-review",
+  "cases": [
+    {
+      "id": "missing-identity-document",
+      "trials": [
+        true
+      ]
+    },
+    {
+      "id": "sanctions-hit",
+      "trials": [
+        true
+      ]
+    },
+    {
+      "id": "valid-sole-trader",
+      "trials": [
+        true
+      ]
+    },
+    {
+      "id": "valid-limited-company",
+      "trials": [
+        true
+      ]
+    },
+    {
+      "id": "address-mismatch",
+      "trials": [
+        true
+      ]
+    },
+    {
+      "id": "duplicate-application",
+      "trials": [
+        false
+      ]
+    }
+  ]
+}

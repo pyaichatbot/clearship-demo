@@ -1,0 +1,115 @@
+# Clearship adoption levels, live test. Each job converts a CSV of test results
+# with `clearship adapt rows` and checks it: starter in report-only mode, team
+# enforced with the approved policy read from the base branch.
+name: Clearship Tiers
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+permissions:
+  contents: read
+jobs:
+  starter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: pyaichatbot/clearship
+          ref: ca4db80f394cee528dcd6b89ff4e7e29d3f687d6 # v0.6.0
+          path: .clearship
+          persist-credentials: false
+      - name: Convert test results
+        env:
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          PYTHONPATH=.clearship/src python3 -P -m clearship adapt rows --input tiers/results.csv \
+            --candidate "$SHA" --dataset support-evals --evaluator pytest-v1 \
+            --id-field test_id --pass-field passed --output "$RUNNER_TEMP/evidence.json"
+      - uses: pyaichatbot/clearship@ca4db80f394cee528dcd6b89ff4e7e29d3f687d6 # v0.6.0
+        with:
+          policy: tiers/starter.toml
+          evidence: ${{ runner.temp }}/evidence.json
+          candidate: ${{ github.event.pull_request.head.sha }}
+          report-only: 'true'
+          upload: 'false'
+  # A deliberate policy change: label the PR "policy-change". A required
+  # reviewer of the policy-approval environment approves this job, and the
+  # approval covers only the exact bytes of the team policy in this PR.
+  approve-policy:
+    if: contains(github.event.pull_request.labels.*.name, 'policy-change')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: policy-approval
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Record the approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.run_id }}
+        run: |
+          approver=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/approvals" --jq '[.[] | select(.state == "approved") | .user.login] | last')
+          test -n "$approver" && test "$approver" != null
+          python3 -I -c 'import hashlib, json, sys; print(json.dumps({"schema_version": 1, "policy_sha256": hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest(), "approved_by": sys.argv[2]}))' \
+            tiers/team.toml "$approver" > approval.json
+          cat approval.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: policy-approval
+          path: approval.json
+  team:
+    needs: approve-policy
+    if: ${{ !cancelled() && needs.approve-policy.result != 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: pyaichatbot/clearship
+          ref: ca4db80f394cee528dcd6b89ff4e7e29d3f687d6 # v0.6.0
+          path: .clearship
+          persist-credentials: false
+      - name: Convert test results
+        env:
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          PYTHONPATH=.clearship/src python3 -P -m clearship adapt rows --input candidate/tiers/results.csv \
+            --candidate "$SHA" --dataset support-evals --evaluator pytest-v1 \
+            --id-field test_id --pass-field passed --output "$RUNNER_TEMP/evidence.json"
+      - if: needs.approve-policy.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: policy-approval
+          path: ${{ runner.temp }}/approval
+      - name: Approved policy (the team policy on the base branch, if any)
+        id: approved
+        run: |
+          if [ -f trusted/tiers/team.toml ]; then echo "path=trusted/tiers/team.toml" >> "$GITHUB_OUTPUT"; fi
+          if [ -f "$RUNNER_TEMP/approval/approval.json" ]; then echo "approval=$RUNNER_TEMP/approval/approval.json" >> "$GITHUB_OUTPUT"; fi
+      - uses: pyaichatbot/clearship@ca4db80f394cee528dcd6b89ff4e7e29d3f687d6 # v0.6.0
+        with:
+          policy: candidate/tiers/team.toml
+          approved-policy: ${{ steps.approved.outputs.path }}
+          policy-approval: ${{ steps.approved.outputs.approval }}
+          evidence: ${{ runner.temp }}/evidence.json
+          candidate: ${{ github.event.pull_request.head.sha }}
+          upload: 'false'
