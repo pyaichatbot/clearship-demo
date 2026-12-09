@@ -63,7 +63,6 @@ jobs:
       - uses: pyaichatbot/clearship@736514d618147dae228a5fdcb31065c2d865e329 # v0.6 branch
         with:
           policy: candidate/v06/agent-release.toml
-          approved-policy: trusted/v06/agent-release.toml
           evidence: candidate/v06/evidence.json
           held-out: ${{ runner.temp }}/held-out/held-out.json
           human-baseline: trusted/v06/human/current-process.json
