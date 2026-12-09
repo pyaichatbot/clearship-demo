@@ -34,8 +34,8 @@
     {
       "id": "valid-sole-trader",
       "trials": [
-        true,
-        true
+        false,
+        false
       ],
       "severity": "normal",
       "source": "production-snapshot",
