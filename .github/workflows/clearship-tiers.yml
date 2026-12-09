@@ -1,0 +1,76 @@
+# Clearship adoption levels, live test. Each job converts a CSV of test results
+# with `clearship adapt rows` and checks it: starter in report-only mode, team
+# enforced with the approved policy read from the base branch.
+name: Clearship Tiers
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  starter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: pyaichatbot/clearship
+          ref: 4a0b49dc159b78b00b9ab6dc5ebf48d1df04bd07
+          path: .clearship
+          persist-credentials: false
+      - name: Convert test results
+        env:
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          PYTHONPATH=.clearship/src python3 -P -m clearship adapt rows --input tiers/results.csv \
+            --candidate "$SHA" --dataset support-evals --evaluator pytest-v1 \
+            --id-field test_id --pass-field passed --output "$RUNNER_TEMP/evidence.json"
+      - uses: pyaichatbot/clearship@4a0b49dc159b78b00b9ab6dc5ebf48d1df04bd07 # v0.6 branch
+        with:
+          policy: tiers/starter.toml
+          evidence: ${{ runner.temp }}/evidence.json
+          candidate: ${{ github.event.pull_request.head.sha }}
+          report-only: 'true'
+          upload: 'false'
+  team:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: pyaichatbot/clearship
+          ref: 4a0b49dc159b78b00b9ab6dc5ebf48d1df04bd07
+          path: .clearship
+          persist-credentials: false
+      - name: Convert test results
+        env:
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          PYTHONPATH=.clearship/src python3 -P -m clearship adapt rows --input candidate/tiers/results.csv \
+            --candidate "$SHA" --dataset support-evals --evaluator pytest-v1 \
+            --id-field test_id --pass-field passed --output "$RUNNER_TEMP/evidence.json"
+      - name: Approved policy (the team policy on the base branch, if any)
+        id: approved
+        run: |
+          if [ -f trusted/tiers/team.toml ]; then echo "path=trusted/tiers/team.toml" >> "$GITHUB_OUTPUT"; fi
+      - uses: pyaichatbot/clearship@4a0b49dc159b78b00b9ab6dc5ebf48d1df04bd07 # v0.6 branch
+        with:
+          policy: candidate/tiers/team.toml
+          approved-policy: ${{ steps.approved.outputs.path }}
+          evidence: ${{ runner.temp }}/evidence.json
+          candidate: ${{ github.event.pull_request.head.sha }}
+          upload: 'false'
