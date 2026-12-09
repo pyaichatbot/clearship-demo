@@ -1,0 +1,40 @@
+{
+  "artifact": {
+    "path": "v06/agent",
+    "sha256": "43a826544b861fc3fc36d1b29d55d3cf0e768df5806b933582e9bcd8161cc5d9"
+  },
+  "behavior": {
+    "files": {
+      "prompt": {
+        "path": "v06/agent/prompt.md",
+        "sha256": "4bc102983bfaddd96a181edf60b31cded84be103082dfc1a76f957b9fd9552a0"
+      },
+      "tools": {
+        "path": "v06/agent/tools.json",
+        "sha256": "4934746eb4f791aec84636d00076111ce50e96622a14cfa0567bb7b4a2a0be55"
+      }
+    },
+    "model_id": "claude-demo-model"
+  },
+  "candidate": "ac54416c50b2fa55760ddf38aac90a18d16b6886",
+  "decision_owner": "pyaichatbot",
+  "evidence": {
+    "path": "v06/evidence.json",
+    "sha256": "d95b6f98ce88fe487644aae14b1687d11ff7c7e786a2d9441270709c33147e5c"
+  },
+  "operating_owners": {
+    "sme_lead": "onboarding-sme",
+    "tech_lead": "pyaichatbot"
+  },
+  "policy": {
+    "path": "v06/agent-release.toml",
+    "sha256": "64b9ce86a5523a142c32518f2e7c48ac0c30f3f684022342c71e399b5fa777ac"
+  },
+  "report": {
+    "path": "v06/release/report.json",
+    "sha256": "2e1d78b45cc345bb31f1e8b289bb98959012f74c2949491e75380cb4a4155e95"
+  },
+  "rollback_trigger": "critical onboarding errors above 1% for 15 minutes",
+  "rollout_mode": "canary",
+  "schema_version": 1
+}
