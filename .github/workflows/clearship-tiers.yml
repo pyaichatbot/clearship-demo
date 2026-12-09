@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: pyaichatbot/clearship
-          ref: 4a0b49dc159b78b00b9ab6dc5ebf48d1df04bd07
+          ref: ca4db80f394cee528dcd6b89ff4e7e29d3f687d6 # v0.6.0
           path: .clearship
           persist-credentials: false
       - name: Convert test results
@@ -29,7 +29,7 @@ jobs:
           PYTHONPATH=.clearship/src python3 -P -m clearship adapt rows --input tiers/results.csv \
             --candidate "$SHA" --dataset support-evals --evaluator pytest-v1 \
             --id-field test_id --pass-field passed --output "$RUNNER_TEMP/evidence.json"
-      - uses: pyaichatbot/clearship@4a0b49dc159b78b00b9ab6dc5ebf48d1df04bd07 # v0.6 branch
+      - uses: pyaichatbot/clearship@ca4db80f394cee528dcd6b89ff4e7e29d3f687d6 # v0.6.0
         with:
           policy: tiers/starter.toml
           evidence: ${{ runner.temp }}/evidence.json
@@ -85,7 +85,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: pyaichatbot/clearship
-          ref: 4a0b49dc159b78b00b9ab6dc5ebf48d1df04bd07
+          ref: ca4db80f394cee528dcd6b89ff4e7e29d3f687d6 # v0.6.0
           path: .clearship
           persist-credentials: false
       - name: Convert test results
@@ -105,7 +105,7 @@ jobs:
         run: |
           if [ -f trusted/tiers/team.toml ]; then echo "path=trusted/tiers/team.toml" >> "$GITHUB_OUTPUT"; fi
           if [ -f "$RUNNER_TEMP/approval/approval.json" ]; then echo "approval=$RUNNER_TEMP/approval/approval.json" >> "$GITHUB_OUTPUT"; fi
-      - uses: pyaichatbot/clearship@4a0b49dc159b78b00b9ab6dc5ebf48d1df04bd07 # v0.6 branch
+      - uses: pyaichatbot/clearship@ca4db80f394cee528dcd6b89ff4e7e29d3f687d6 # v0.6.0
         with:
           policy: candidate/tiers/team.toml
           approved-policy: ${{ steps.approved.outputs.path }}

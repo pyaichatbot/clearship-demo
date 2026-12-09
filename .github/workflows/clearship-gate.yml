@@ -39,7 +39,7 @@ jobs:
           PY
       # Replace the placeholder with the full reviewed Clearship commit SHA.
       # The Action runs the bundled CLI with no package index or extra installs.
-      - uses: pyaichatbot/clearship@442cba7ccad32a6c1a3cb8d9456d83e9169dd954 # v0.2 main
+      - uses: pyaichatbot/clearship@ca4db80f394cee528dcd6b89ff4e7e29d3f687d6 # v0.6.0
         with:
           policy: trusted/examples/merchant-onboarding/agent-release.toml
           evidence: ${{ runner.temp }}/evidence.json
