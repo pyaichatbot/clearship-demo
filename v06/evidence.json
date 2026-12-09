@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "candidate": "ac54416c50b2fa55760ddf38aac90a18d16b6886",
+  "candidate": "e26b455bb39abcdab0508b236afaa59c22b26be2",
   "dataset": "onboarding-v6",
   "evaluator": "shadow-replay-v1",
   "stage": "shadow",
@@ -14,7 +14,7 @@
       "severity": "critical",
       "source": "production-snapshot",
       "metrics": {
-        "latency_ms": 1200,
+        "latency_ms": 5200,
         "cost_usd": 0.02
       }
     },
@@ -27,20 +27,20 @@
       "severity": "critical",
       "source": "production-snapshot",
       "metrics": {
-        "latency_ms": 1500,
+        "latency_ms": 5200,
         "cost_usd": 0.022
       }
     },
     {
       "id": "valid-sole-trader",
       "trials": [
-        true,
-        true
+        false,
+        false
       ],
       "severity": "normal",
       "source": "production-snapshot",
       "metrics": {
-        "latency_ms": 1800,
+        "latency_ms": 5200,
         "cost_usd": 0.024
       }
     },
@@ -53,20 +53,20 @@
       "severity": "normal",
       "source": "production-snapshot",
       "metrics": {
-        "latency_ms": 2100,
+        "latency_ms": 5200,
         "cost_usd": 0.026000000000000002
       }
     },
     {
       "id": "address-mismatch",
       "trials": [
-        true,
-        true
+        false,
+        false
       ],
       "severity": "normal",
       "source": "synthetic",
       "metrics": {
-        "latency_ms": 2400,
+        "latency_ms": 5200,
         "cost_usd": 0.028
       }
     },
@@ -79,7 +79,7 @@
       "severity": "normal",
       "source": "synthetic",
       "metrics": {
-        "latency_ms": 2700,
+        "latency_ms": 5200,
         "cost_usd": 0.03
       }
     }
