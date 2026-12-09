@@ -1,1 +1,1 @@
-{"tools": ["lookup_registry", "request_document"]}
+{"tools": ["lookup_registry", "request_document", "send_email"]}
