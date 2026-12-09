@@ -22,7 +22,7 @@ jobs:
       # Replace the placeholder with the full reviewed commit SHA before use.
       # After publication, prefer a full commit SHA, then @v0.2.0. The rolling
       # @v0 tag is a convenience only and is not recommended.
-      - uses: pyaichatbot/clearship/publish@442cba7ccad32a6c1a3cb8d9456d83e9169dd954 # v0.2 main
+      - uses: pyaichatbot/clearship/publish@ca4db80f394cee528dcd6b89ff4e7e29d3f687d6 # v0.6.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           workflow-name: Clearship Gate

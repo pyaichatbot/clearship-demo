@@ -60,7 +60,7 @@ jobs:
           python-version: '3.11.18'
       # Candidate policy and evidence come from the pull request; the approved
       # policy, held-out suite and human baseline come from the base branch.
-      - uses: pyaichatbot/clearship@736514d618147dae228a5fdcb31065c2d865e329 # v0.6 branch
+      - uses: pyaichatbot/clearship@ca4db80f394cee528dcd6b89ff4e7e29d3f687d6 # v0.6.0
         with:
           policy: candidate/v06/agent-release.toml
           approved-policy: trusted/v06/agent-release.toml
