@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "candidate": "ac54416c50b2fa55760ddf38aac90a18d16b6886",
+  "candidate": "ef5a1b9a154c5f31048034721ae61e809fcb93ca",
   "dataset": "onboarding-v6",
   "evaluator": "shadow-replay-v1",
-  "stage": "shadow",
+  "stage": "offline",
   "cases": [
     {
       "id": "missing-identity-document",
