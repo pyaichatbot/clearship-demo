@@ -1,0 +1,29 @@
+name: Publish Clearship decision
+on:
+  workflow_run:
+    workflows: [Clearship Gate]
+    types: [completed]
+permissions:
+  actions: read
+  pull-requests: write
+concurrency:
+  group: clearship-pr-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.id }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.name == 'Clearship Gate' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion != 'cancelled' &&
+      github.event.workflow_run.pull_requests[0] != null
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # Replace the placeholder with the full reviewed commit SHA before use.
+      # After publication, prefer a full commit SHA, then @v0.2.0. The rolling
+      # @v0 tag is a convenience only and is not recommended.
+      - uses: pyaichatbot/clearship@71fe43e6ed1c19de9cb730cd39a116829537b61c # v0.2 main
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          workflow-name: Clearship Gate
+          artifact-name: clearship-decision-${{ github.event.workflow_run.run_attempt }}
