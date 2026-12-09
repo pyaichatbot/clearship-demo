@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "candidate": "ac54416c50b2fa55760ddf38aac90a18d16b6886",
+  "candidate": "92c0e0873477cb79e028768f5ccee2c6a81f268f",
   "dataset": "onboarding-v6",
   "evaluator": "shadow-replay-v1",
   "stage": "shadow",
