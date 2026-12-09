@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "candidate": "mock-passing",
+  "candidate": "mock-blocked",
   "dataset": "merchant-onboarding-v1",
   "evaluator": "offline-fixture-v1",
   "cases": [
     {
       "id": "missing-identity-document",
-      "passed": true
+      "passed": false
     },
     {
       "id": "merchant-001",
