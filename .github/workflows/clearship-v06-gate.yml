@@ -1,9 +1,10 @@
-# Clearship v0.6 live test. pull_request_target runs this workflow as it is on
-# the protected base branch, so a pull request cannot edit the gate. Files from
-# the pull request are read as data only; nothing from it is executed.
+# Clearship v0.6 live test. Files from the pull request are read as data only;
+# nothing from it is executed. This runs on pull_request because GitHub blocks
+# pull_request_target on public repositories by default, so a pull request can
+# edit this workflow; see README for what that means for enforcement.
 name: Clearship v0.6 Gate
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 permissions:
   contents: read

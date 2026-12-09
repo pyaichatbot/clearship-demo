@@ -11,8 +11,7 @@ posts the result as a PR comment. `main` requires the `clearship-gate` check.
 `v06/` holds a schema v2 policy and fixtures for the v0.4–v0.6 checks:
 moving-bar guard, held-out suite from the base branch, shadow stage,
 production share, budgets, human baseline, and promotion by digest.
-`Clearship v0.6 Gate` runs on `pull_request_target`, so the gate itself comes
-from the protected base branch. `Clearship v0.6 Promote` verifies
+`Clearship v0.6 Gate` runs on `pull_request`, so a pull request can edit it. `Clearship v0.6 Promote` verifies
 `v06/release/release-manifest.json` before a demo deploy.
 
 Demo limits: the PR supplies `v06/evidence.json`, and the held-out job stamps
